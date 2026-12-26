@@ -7,7 +7,7 @@ export function getImagesByQuery(query) {
       .get('https://pixabay.com/api/', {
         timeout: 15000,
         params: {
-          key: import.meta.env.VITE_PIXABAY_API_KEY,
+          key: '59407143-004e752bc7bf7891f239ef87c',
           q: query,
           image_type: 'photo',
           orientation: 'horizontal',
