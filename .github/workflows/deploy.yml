@@ -34,11 +34,7 @@ jobs:
         run: npm ci
 
       - name: Build
-        env:
-          VITE_PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-        run: |
-          test -n "$VITE_PIXABAY_API_KEY"
-          npm run build
+        run: npm run build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
