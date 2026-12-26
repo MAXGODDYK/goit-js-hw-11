@@ -1,8 +1,6 @@
 import iziToast from 'izitoast';
 import 'izitoast/dist/css/iziToast.min.css';
 import './css/styles.css';
-import { getApiKey } from './js/api-key.js';
-import { demoControl, getDemoImages } from './js/demo.js';
 import { getImagesByQuery } from './js/pixabay-api.js';
 import {
   createGallery,
@@ -13,7 +11,6 @@ import {
 
 const form = document.querySelector('.form');
 const searchField = form.elements.namedItem('search-text');
-const apiSettings = document.querySelector('.api-settings');
 let requestId = 0;
 
 form.addEventListener('submit', event => {
@@ -27,24 +24,11 @@ form.addEventListener('submit', event => {
     });
     return;
   }
-  if (!demoControl.checked && !getApiKey()) {
-    apiSettings.open = true;
-    apiSettings.querySelector('input').focus();
-    iziToast.warning({
-      message: 'Enter your Pixabay API key to search.',
-      position: 'bottomRight',
-      timeout: 3500,
-    });
-    return;
-  }
 
   const current = ++requestId;
   clearGallery();
   showLoader();
-  const response = demoControl.checked
-    ? getDemoImages(query)
-    : getImagesByQuery(query);
-  response
+  getImagesByQuery(query)
     .then(({ hits }) => {
       if (current !== requestId) return;
       if (!hits.length) {
@@ -61,7 +45,7 @@ form.addEventListener('submit', event => {
     .catch(() => {
       if (current === requestId) {
         iziToast.error({
-          message: 'Search failed. Check your API key or try again.',
+          message: 'Search failed. Please try again.',
           position: 'bottomRight',
           timeout: 3500,
         });
@@ -70,12 +54,6 @@ form.addEventListener('submit', event => {
     .finally(() => {
       if (current === requestId) hideLoader();
     });
-});
-
-demoControl.addEventListener('change', () => {
-  requestId++;
-  clearGallery();
-  hideLoader();
 });
 
 // Keep native form navigation disabled until the submit handler is ready.

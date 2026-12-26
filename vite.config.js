@@ -21,8 +21,9 @@ export default defineConfig(({ command }) => {
       global: 'globalThis',
     },
     root: sourceRoot,
+    envDir: projectRoot,
     build: {
-      sourcemap: true,
+      sourcemap: false,
       assetsInlineLimit: 0,
       rollupOptions: {
         // підхоплює будь-який src/*.html — мультисторінковість «безкоштовно»

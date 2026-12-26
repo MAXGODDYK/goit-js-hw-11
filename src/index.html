@@ -21,25 +21,9 @@
         </label>
         <button type="submit" disabled>Search</button>
       </form>
-      <details class="api-settings">
-        <summary>Pixabay API setup</summary>
-        <label for="pixabay-key">Your Pixabay API key</label>
-        <input
-          id="pixabay-key"
-          type="password"
-          autocomplete="off"
-          spellcheck="false"
-        />
-        <p>
-          Use your own key from
-          <a href="https://pixabay.com/api/docs/">Pixabay API docs</a>. It stays
-          in this browser session.
-        </p>
-      </details>
-      <label class="demo-setting">
-        <input id="demo-mode" type="checkbox" />
-        Demo mode (sample illustrations, not Pixabay results)
-      </label>
+      <p class="source-credit">
+        Images from <a href="https://pixabay.com/">Pixabay</a>
+      </p>
       <ul class="gallery" aria-label="Search results"></ul>
       <div class="loader-area" role="status" aria-label="Loading images">
         <span class="loader" aria-hidden="true"></span>
